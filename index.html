@@ -10,11 +10,13 @@
 <meta property="og:description" content="Envío gratis, pago contra entrega y 30 días de garantía.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_HN">
-<meta property="og:image" content="og-image.jpg">
+<meta property="og:image" content="https://luispabon9873.github.io/Landing-gorras/og-image.jpg">
+<meta property="og:url" content="https://luispabon9873.github.io/Landing-gorras/">
+<link rel="canonical" href="https://luispabon9873.github.io/Landing-gorras/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Gorra snapback Norte Classic","brand":{"@type":"Brand","name":"Norte Caps"},"description":"Gorra snapback de algodón twill grueso, 6 paneles, bordado frontal 3D y cierre ajustable. Tallas S/M y L/XL.","image":"og-image.jpg","offers":{"@type":"AggregateOffer","priceCurrency":"HNL","lowPrice":"350","highPrice":"350","offerCount":"6","availability":"https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Gorra snapback Norte Classic","brand":{"@type":"Brand","name":"Norte Caps"},"description":"Gorra snapback de algodón twill grueso, 6 paneles, bordado frontal 3D y cierre ajustable. Tallas S/M y L/XL.","image":"https://luispabon9873.github.io/Landing-gorras/og-image.jpg","offers":{"@type":"AggregateOffer","priceCurrency":"HNL","lowPrice":"350","highPrice":"350","offerCount":"6","availability":"https://schema.org/InStock"}}</script>
 <noscript><style>.rv,.words .w>span{opacity:1!important;transform:none!important}#stage{height:auto!important}</style></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -31,7 +33,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--acc);color:#fff;font:800 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .25s}
 .btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;border:1.5px solid #fff3}
 .skip{position:fixed;left:12px;top:-60px;z-index:99;background:#fff;color:#000;padding:10px 16px;border-radius:10px;font-weight:800}.skip:focus{top:12px}
-.lnk{background:none;border:0;color:var(--acc);font:700 14px Manrope,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}
+.lnk{background:none;border:0;color:var(--acc);font:700 14px Manrope,sans-serif;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
 :focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
 .words .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0 .06em;margin-top:-.14em}.words .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}.words.in .w>span{transform:none}
@@ -83,7 +85,7 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 .hint::after{content:"";width:1.5px;height:34px;background:linear-gradient(var(--ink),transparent);animation:drop 1.8s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .sw{display:flex;gap:10px;margin-top:22px}
-.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #fff4;cursor:pointer;padding:0;transition:transform .2s}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid #fff4;cursor:pointer;padding:0;transition:transform .2s}
 .sw button[aria-pressed=true]{border-color:#fff;transform:scale(1.15)}
 @media(max-width:780px){
   .pan{align-items:flex-end;padding-bottom:9vh}.pan.r .box{margin-left:0}
@@ -158,7 +160,7 @@ dialog[open]{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transfo
 .lb .tx{padding:34px 30px;display:flex;flex-direction:column;gap:14px}
 .lb h3{font-size:44px}.lb p{color:#cfcac1;margin:0}
 .lb ul{margin:0;padding-left:18px;color:var(--mute)}
-.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #fff3;background:#0b0b0c99;color:#fff;font-size:22px;cursor:pointer}
+.x{z-index:5;position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid #fff3;background:#0b0b0c99;color:#fff;font-size:22px;cursor:pointer}
 @media(max-width:700px){.lb{grid-template-columns:1fr}.lb .im{min-height:250px}.lb h3{font-size:36px}}
 </style>
 <dialog id="dlg" aria-labelledby="dT"><button class="x" id="dX" aria-label="Cerrar">×</button>
@@ -286,7 +288,9 @@ details p{margin:0 0 24px;color:var(--mute);font-size:17px}
 footer{padding:60px 0 100px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .logo{color:var(--ink)}footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}footer b{color:var(--ink);display:block;margin-bottom:8px}footer p{margin:8px 0 0;line-height:1.9}
 footer .fb2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
-footer .lnk{color:var(--mute);font-weight:400;padding:0;min-height:0;text-decoration:none;font-size:14px}
+footer .lnk{color:var(--mute);font-weight:400;padding:0;min-height:0;text-decoration:none;font-size:14px;line-height:inherit}
+footer p a,footer .lnk{display:inline-block;padding:10px 0}footer p{line-height:1.6}
+#mayor{display:inline-block;padding:12px 4px}
 @media(max-width:780px){footer .fg{grid-template-columns:1fr}}
 .fab{position:fixed;right:22px;bottom:22px;z-index:35;width:60px;height:60px;border-radius:50%;background:#1fa855;display:grid;place-items:center;box-shadow:0 12px 30px #0008;transition:transform .3s var(--ease)}.fab:hover{transform:scale(1.08)}
 @media(max-width:780px){.fab{display:none}}
