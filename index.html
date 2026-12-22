@@ -24,6 +24,7 @@
 :root{color-scheme:dark;--bg:#0b0b0c;--bg2:#141416;--ink:#f4f1ea;--mute:#a19d95;--line:#2a2a2e;--acc:#ff5a36;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.5px}
@@ -51,12 +52,17 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
 nav ul a{text-decoration:none;color:var(--mute);transition:color .2s}nav ul a:hover{color:var(--ink)}
 nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+.na{display:flex;align-items:center;gap:10px}
+.cartBtn{position:relative;width:48px;height:48px;border-radius:50%;border:1.5px solid #fff3;background:#0b0b0c66;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s}
+.cartBtn:hover{border-color:var(--acc)}
+.cnt{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--acc);color:#fff;font:800 12px/22px Manrope,sans-serif;text-align:center;transform:scale(0);transition:transform .35s var(--ease)}
+.cnt.on{transform:scale(1)}.cnt.bump{animation:bump .5s var(--ease)}@keyframes bump{40%{transform:scale(1.45)}}
 @media(max-width:780px){nav ul{display:none}}
 </style>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">NORTE<span>CAPS</span></a>
   <ul><li><a href="#detalles">Detalles</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#pedido">Pedido</a></li><li><a href="#faq">Preguntas</a></li></ul>
-  <a class="btn" href="#pedido">Comprar</a>
+  <div class="na"><button type="button" class="cartBtn" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cnt" id="cnt">0</span></button><a class="btn" href="#pedido">Comprar</a></div>
 </div></nav>
 
 <style>
@@ -138,6 +144,9 @@ nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 .card b{font:400 24px Anton,sans-serif;text-transform:uppercase;display:block;line-height:1.05}
 .card small{color:var(--mute);font-size:13px}
 .card .pr{font:400 22px Anton,sans-serif;white-space:nowrap}
+.cw{display:flex;flex-direction:column;gap:8px}
+.qa{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:800 14px Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .25s}
+.qa:hover{background:var(--acc);border-color:var(--acc);color:#fff}
 .card .plus{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid #fff3;display:grid;place-items:center;font-size:20px;transition:background .3s,transform .4s var(--ease)}
 .card:hover .plus{background:var(--acc);transform:rotate(90deg);border-color:var(--acc)}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
@@ -166,7 +175,7 @@ dialog[open]{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transfo
 <dialog id="dlg" aria-labelledby="dT"><button class="x" id="dX" aria-label="Cerrar">×</button>
   <div class="lb"><div class="im" id="dIm"><img id="dImg" alt=""></div>
   <div class="tx"><h3 id="dT"></h3><p id="dD"></p><ul><li>Algodón twill grueso, 6 paneles</li><li>Bordado frontal 3D</li><li>Cierre snapback ajustable</li></ul>
-  <div class="price" id="dP" style="margin:0"></div><button class="btn" id="dB">Pedir este modelo</button></div></div>
+  <div class="price" id="dP" style="margin:0"></div><div class="lbl" style="margin:4px 0 0">Talla</div><div class="chips" id="dS"></div><button class="btn" id="dAdd">Agregar al carrito</button><button class="btn ghost" id="dB">Personalizar en el armador</button></div></div>
 </dialog>
 
 <style>
@@ -186,7 +195,8 @@ dialog[open]{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transfo
 .tot strong{font:400 52px Anton,sans-serif}.tot em{color:var(--acc);font-style:normal;font-weight:800;font-size:14px;display:block}
 .wa{width:100%;margin-top:12px;background:#1fa855}
 .add{width:100%;margin-top:22px}
-#cart:not(:empty){margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:6px 14px}
+#cart:not(:empty){margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
+#cart button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--acc);background:none;color:var(--ink);font:800 14px Manrope,sans-serif;cursor:pointer}
 .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.it:last-child{border:0}
 .it i{flex:none;width:22px;height:22px;border-radius:50%}.it span{flex:1;font-weight:600;font-size:15px}.it b{font-weight:800}
 .it button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--mute);font-size:18px;cursor:pointer}
@@ -201,10 +211,10 @@ dialog[open]{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transfo
     <div class="lbl">Modelo <span id="mName"></span></div><div class="chips" id="mods"></div>
     <div class="lbl">Talla <button type="button" class="lnk" id="sgBtn">¿Cuál es mi talla?</button></div><div class="chips" id="sizes"></div>
     <div class="lbl">Cantidad</div><div class="qty chips"><button type="button" id="minus" aria-label="Quitar una">−</button><output id="q">1</output><button type="button" id="plus" aria-label="Agregar una">+</button></div>
-    <button type="button" class="btn add" id="add">Agregar al pedido</button>
+    <button type="button" class="btn add" id="add">Agregar al carrito</button>
     <div id="cart" aria-live="polite"></div>
     <div class="tot"><div><span id="totL">Total</span><em id="bundle">Lleva 2 o más: L 300 c/u</em></div><strong id="tot" aria-live="polite">L 350</strong></div>
-    <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener">Comprar solo esta ahora por WhatsApp</a>
     <div class="small">Pagas al recibir. WhatsApp: <span class="waNum"></span></div>
     <div class="small">¿Compras por mayor (12 o más)? <a id="mayor" href="https://wa.me/" target="_blank" rel="noopener">Pide precio especial</a></div>
   </div>
@@ -311,7 +321,48 @@ footer p a,footer .lnk{display:inline-block;padding:10px 0}footer p{line-height:
  </div><div class="wrap fb2"><span>© 2026 Norte Caps · Tienda de ejemplo</span><span>Tus datos solo se usan para procesar tu pedido por WhatsApp.</span></div></footer>
 <a class="fab" id="fab" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
-<div class="stk" id="stk"><a class="btn" href="#pedido">Comprar desde L 350</a></div>
+<div class="added" id="added" role="status" aria-live="polite"><img id="aImg" alt=""><div><b>✓ Agregado al carrito</b><span id="aTxt"></span></div><button type="button" class="btn" id="aGo">Ver carrito</button></div>
+<dialog class="drawer" id="cartD" aria-labelledby="cT">
+ <div class="dh"><h3 id="cT">Tu carrito</h3><button type="button" class="x2" id="cClose" aria-label="Cerrar carrito">×</button></div>
+ <div class="bar" id="cBar"><p id="cBarT"></p><div class="tr"><i id="cBarF"></i></div></div>
+ <div class="dl" id="cList"></div>
+ <div class="df" id="cFoot">
+  <div class="sr"><span>Subtotal (<span id="cN">0</span>)</span><strong id="cT2">L 0</strong></div>
+  <div class="sv" id="cSave"></div>
+  <a class="btn wa" id="cWa" href="https://wa.me/" target="_blank" rel="noopener">Hacer pedido por WhatsApp</a>
+  <button type="button" class="btn ghost" id="cCont">Seguir comprando</button>
+  <p class="small">Pagas al recibir · Envío gratis · 30 días de cambio</p>
+ </div>
+</dialog>
+<style>
+.added{position:fixed;z-index:70;right:20px;top:80px;width:min(380px,calc(100vw - 24px));display:grid;grid-template-columns:64px 1fr;gap:6px 14px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 20px 50px #000a;opacity:0;transform:translateY(-14px);pointer-events:none;transition:all .4s var(--ease)}
+.added.on{opacity:1;transform:none;pointer-events:auto}
+.added img{width:64px;height:64px;object-fit:contain;background:#0e0e10;border-radius:12px}
+.added b{display:block;color:#3ddc84;font-size:15px}.added span{font-size:14px;color:#cfcac1}
+.added .btn{grid-column:1/-1;min-height:44px;font-size:14px}
+@media(max-width:780px){.added{left:12px;right:12px;width:auto;top:auto;bottom:84px;transform:translateY(14px)}}
+dialog.drawer{margin:0 0 0 auto;width:min(440px,100vw);height:100vh;height:100dvh;max-height:none;max-width:100vw;border-radius:0;padding:0;background:var(--bg2);border-left:1px solid var(--line)}
+dialog.drawer[open]{display:flex;flex-direction:column;animation:slide .45s var(--ease)}@keyframes slide{from{transform:translateX(100%)}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}.dh h3{font-size:34px}
+.x2{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:24px;cursor:pointer}
+.bar{padding:14px 22px;border-bottom:1px solid var(--line)}.bar p{margin:0 0 8px;font-size:14px;font-weight:600}.bar p b{color:var(--acc)}
+.tr{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden}.tr i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .5s var(--ease)}
+.dl{flex:1;overflow:auto;padding:6px 22px}
+.ci{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci img,.ci .sq{width:86px;height:86px;border-radius:14px;object-fit:contain;background:#0e0e10}
+.ci h4{margin:0;font:400 22px Anton,sans-serif;text-transform:uppercase}.ci .pp{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.ci .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ci select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Manrope,sans-serif;padding:0 8px}
+.st2{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px}.st2 button{width:40px;height:40px;background:none;border:0;color:var(--ink);font-size:18px;cursor:pointer}.st2 output{min-width:26px;text-align:center;font-weight:800}
+.ci .del{background:none;border:0;color:var(--mute);text-decoration:underline;font:600 13px Manrope,sans-serif;cursor:pointer;min-height:40px;padding:0 4px}.ci .del:hover{color:var(--acc)}
+.ci .lt{font:400 20px Anton,sans-serif;margin-left:auto}
+.emp{text-align:center;padding:50px 10px;color:var(--mute)}.emp svg{width:70px;height:70px;color:#ffffff33}.emp b{display:block;color:var(--ink);font-size:20px;margin:12px 0 6px}.emp .btn{margin-top:18px}
+.df{border-top:1px solid var(--line);padding:16px 22px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--bg2)}
+.sr{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.sr strong{font:400 38px Anton,sans-serif}
+.sv{color:#3ddc84;font-weight:700;font-size:14px;margin-top:-6px}.sv:empty{display:none}
+.df .wa{margin:0}.df .small{margin:0}
+</style>
+<div class="stk" id="stk"><a class="btn" id="stkA" href="#pedido">Comprar desde L 350</a></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.THREE||document.write('<script src="three.min.js"><\/script>')</script>
@@ -338,7 +389,12 @@ const MODELS=[
  {n:"Arena",d:"Tono tierra, fresco y fácil de combinar.",crown:"#cdb68b",bill:"#cdb68b",logo:"#3b2f1d",glow:"#e3b964"},
  {n:"Negro y Rojo",d:"Corona negra con visera roja. Edición bicolor.",crown:"#1c1c20",bill:"#c42a2e",logo:"#f4f1ea",glow:"#ff5a36"},
  {n:"Blanco y Navy",d:"Corona blanca con visera azul marino. Clásico de verano.",crown:"#ecebe6",bill:"#1d2b5c",logo:"#1d2b5c",glow:"#9fb0ff"}];
-const PRICE=CONFIG.precio,BUNDLE=CONFIG.precioMayor,SIZES=["S/M","L/XL"];let cart=[];
+const PRICE=CONFIG.precio,BUNDLE=CONFIG.precioMayor,SIZES=["S/M","L/XL"];
+/* carrito guardado en este navegador */
+let cart=[];try{cart=(JSON.parse(localStorage.getItem('nc_cart'))||[]).filter(c=>c&&c.m>=0&&c.m<6&&(c.s===0||c.s===1)&&c.q>0).map(c=>({m:c.m|0,s:c.s|0,q:Math.min(50,c.q|0)}))}catch(e){cart=[]}
+const saveCart=()=>{try{localStorage.setItem('nc_cart',JSON.stringify(cart))}catch(e){}};
+const totals=list=>{const n=list.reduce((a,b)=>a+b.q,0),t=n>=2?BUNDLE*n:PRICE*n;return{n,t,save:PRICE*n-t}};
+let thumbs=[];
 const wa=t=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(t)}`;
 const FAQ=[["¿Cómo sé qué talla pedir?","S/M es para contornos de 54 a 57 cm y L/XL de 58 a 61 cm. El cierre trasero ajusta unos 3 cm más."],["¿Cuánto tarda el envío?","De 24 a 48 horas en ciudades principales y hasta 72 horas en el resto del país."],["¿Tengo que pagar por adelantado?","No. Pagas en efectivo cuando recibes tu pedido."],["¿Se puede lavar?","Sí, a mano con agua fría y jabón suave. Déjala secar a la sombra para que conserve la forma."],["¿Y si no me gusta?","Tienes 30 días para cambiarla por otro modelo o talla."]];
 let st={m:0,s:0,q:1};
@@ -369,6 +425,7 @@ if(window.THREE){try{
     g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),40,.011,6),seamM));
     const th=.62,eh=new T.Mesh(new T.TorusGeometry(.035,.012,8,20),seamM),ph2=ph+Math.PI/6;
     eh.position.set(-Math.cos(ph2)*Math.sin(th)*SC[0],Math.cos(th)*SC[1],Math.sin(ph2)*Math.sin(th)*SC[2]);eh.lookAt(eh.position.clone().multiplyScalar(2));g.add(eh)}
+  const band=new T.Mesh(new T.CylinderGeometry(1,1,.07,72,1,true),cm);band.scale.set(SC[0],1,SC[2]);band.position.y=-.035;g.add(band);
   const btn=new T.Mesh(new T.SphereGeometry(.075,20,12),cm);btn.position.y=SC[1]+.01;btn.scale.y=.6;g.add(btn);
   /* visera */
   const sh=new T.Shape(),N=40,A=1.25;
@@ -376,7 +433,7 @@ if(window.THREE){try{
   for(let i=N;i>=0;i--){const a=-A+2*A*i/N;sh.lineTo(Math.sin(a)*.99,Math.cos(a)*1.03)}
   const bg=new T.ExtrudeGeometry(sh,{depth:.045,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:2,curveSegments:8});
   bg.rotateX(Math.PI/2);const p=bg.attributes.position;
-  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,p.getY(i)-.1*x*x-.12*Math.max(0,z-1.1))}
+  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.sqrt(x*x+(z/1.06)*(z/1.06)),k=Math.min(1,Math.max(0,(d-1.02)/.45));p.setY(i,p.getY(i)-(.1*x*x+.12*Math.max(0,z-1.1))*k)}
   bg.computeVertexNormals();
   const bill=new T.Mesh(bg,new T.MeshStandardMaterial({color:m.bill,roughness:.75}));bill.position.y=.02;g.add(bill);
   const under=new T.Mesh(bg,new T.MeshStandardMaterial({color:new T.Color(m.bill).multiplyScalar(.55),roughness:.9,side:T.BackSide}));under.position.y=.015;g.add(under);
@@ -442,12 +499,15 @@ $('heroSw').innerHTML=MODELS.slice(0,4).map((m,i)=>`<button type="button" data-h
 
 /* galería */
 const imgs=MODELS.map((m,i)=>snap(m,.55+i*.25));
-$('grid').innerHTML=MODELS.map((m,i)=>`<button class="card rv" style="--c:${m.glow};transition-delay:${(i%3)*90}ms" data-g="${i}" aria-label="Ver ${m.n}"><span class="bg"></span><img src="${imgs[i]}" alt="Gorra ${m.n}" loading="lazy"><span class="plus">+</span><span class="t"><span><b>${m.n}</b><small>Snapback · 6 paneles</small></span><span class="pr">L ${PRICE}</span></span></button>`).join('');
-document.querySelectorAll('.card').forEach(c=>io.observe(c));
-const dlg=$('dlg');let dm=0;
-const openM=i=>{dm=i;const m=MODELS[i];$('dIm').style.setProperty('--c',m.glow+'66');$('dImg').src=snap(m,.25);$('dImg').alt='Gorra '+m.n;$('dT').textContent=m.n;$('dD').textContent=m.d;$('dP').textContent='L '+PRICE;dlg.showModal()};
+thumbs=imgs;
+$('grid').innerHTML=MODELS.map((m,i)=>`<div class="cw rv" style="transition-delay:${(i%3)*90}ms"><button class="card" style="--c:${m.glow}" data-g="${i}" aria-label="Ver ${m.n}"><span class="bg"></span><img src="${imgs[i]}" alt="Gorra ${m.n}" loading="lazy"><span class="plus">+</span><span class="t"><span><b>${m.n}</b><small>Snapback · 6 paneles</small></span><span class="pr">L ${PRICE}</span></span></button><button type="button" class="qa" data-qa="${i}" aria-label="Agregar ${m.n} al carrito"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg> Agregar al carrito</button></div>`).join('');
+document.querySelectorAll('.cw').forEach(c=>io.observe(c));
+const dlg=$('dlg');let dm=0,ds=0;
+const dSizes=()=>{$('dS').innerHTML=SIZES.map((x,i)=>`<button type="button" data-ds="${i}" aria-pressed="${i===ds}">${x}</button>`).join('')};
+const openM=i=>{dm=i;const m=MODELS[i];$('dIm').style.setProperty('--c',m.glow+'66');$('dImg').src=snap(m,.25);$('dImg').alt='Gorra '+m.n;$('dT').textContent=m.n;$('dD').textContent=m.d;$('dP').textContent='L '+PRICE;ds=st.s;dSizes();dlg.showModal()};
+$('dAdd').onclick=()=>{dlg.close();addItem(dm,ds,1)};
 $('dX').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-$('dB').onclick=()=>{st.m=dm;render();dlg.close();$('pedido').scrollIntoView({behavior:RM?'auto':'smooth'})};
+$('dB').onclick=()=>{st.m=dm;st.s=ds;render();dlg.close();$('pedido').scrollIntoView({behavior:RM?'auto':'smooth'})};
 
 /* pedido */
 const render=()=>{
@@ -456,10 +516,10 @@ const render=()=>{
  document.querySelectorAll('#mods .c').forEach((b,i)=>b.style.background=`linear-gradient(135deg,${MODELS[i].crown} 50%,${MODELS[i].bill} 50%)`);
  $('sizes').innerHTML=SIZES.map((s,i)=>`<button type="button" data-s="${i}" aria-pressed="${i===st.s}">${s}</button>`).join('');
  $('mName').textContent=m.n;$('q').textContent=st.q;
- const items=cart.length?cart:[{m:st.m,s:st.s,q:st.q}],n=items.reduce((a,b)=>a+b.q,0),t=n>=2?BUNDLE*n:PRICE;
- $('tot').textContent='L '+t;$('totL').textContent=cart.length?`Total del pedido (${n} ${n>1?'gorras':'gorra'})`:'Total';
+ const items=[{m:st.m,s:st.s,q:st.q}],{n,t}=totals(items),ct=totals(cart);
+ $('tot').textContent='L '+t;$('totL').textContent=`Total (${n} ${n>1?'gorras':'gorra'})`;
  $('bundle').textContent=n>=2?`Precio especial: L ${BUNDLE} c/u`:`Lleva 2 o más: L ${BUNDLE} c/u`;
- $('cart').innerHTML=cart.map((c,i)=>`<div class="it"><i style="background:linear-gradient(135deg,${MODELS[c.m].crown} 50%,${MODELS[c.m].bill} 50%)"></i><span>${MODELS[c.m].n} · ${SIZES[c.s]}</span><b>×${c.q}</b><button type="button" data-rm="${i}" aria-label="Quitar ${MODELS[c.m].n}">×</button></div>`).join('');
+ $('cart').innerHTML=ct.n?`<span>En tu carrito: ${ct.n} ${ct.n>1?'gorras':'gorra'} · L ${ct.t}</span><button type="button" data-open="1">Ver carrito</button>`:'';
  const v=$('view'),im=$('vImg');v.style.setProperty('--c',m.glow+'88');
  if(im.dataset.m!=String(st.m)){im.classList.add('out');setTimeout(()=>{im.src=snap(m,-.5);im.alt='Gorra '+m.n;im.dataset.m=st.m;im.classList.remove('out')},RM?0:250)}
  const msg=`Hola, quiero hacer este pedido en Norte Caps:\n${items.map(c=>`• ${c.q} × ${MODELS[c.m].n}, talla ${SIZES[c.s]}`).join('\n')}\nTotal: L ${t} (${n} ${n>1?'gorras':'gorra'}).\nMi nombre:\nMi dirección:`;
@@ -468,9 +528,14 @@ const render=()=>{
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.g!==undefined)return openM(+b.dataset.g);
+ if(b.dataset.qa!==undefined)return addItem(+b.dataset.qa,st.s,1);
+ if(b.dataset.ds!==undefined){ds=+b.dataset.ds;return dSizes()}
+ if(b.dataset.open!==undefined||b.id==='cartBtn'||b.id==='aGo')return openCart();
+ if(b.id==='cClose'||b.id==='cCont')return $('cartD').close();
+ if(b.dataset.go!==undefined){$('cartD').close();return $('modelos').scrollIntoView({behavior:RM?'auto':'smooth'})}
+ if(b.dataset.ci!==undefined){const c=cart[+b.dataset.ci];if(!c)return;if(b.dataset.op==='del')cart.splice(+b.dataset.ci,1);else{c.q+=+b.dataset.op;if(c.q<1)cart.splice(+b.dataset.ci,1);c.q=Math.min(50,c.q)}saveCart();return renderCart()}
  if(b.dataset.h!==undefined){const i=+b.dataset.h;document.querySelectorAll('#heroSw button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i));window.__heroColor(MODELS[i]);st.m=i;return render()}
- if(b.id==='add'){const f=cart.find(c=>c.m===st.m&&c.s===st.s);f?f.q=Math.min(50,f.q+st.q):cart.push({m:st.m,s:st.s,q:st.q});st.q=1;toast(`Agregado: ${MODELS[st.m].n}`);return render()}
- if(b.dataset.rm!==undefined){cart.splice(+b.dataset.rm,1);return render()}
+ if(b.id==='add'){addItem(st.m,st.s,st.q);st.q=1;return render()}
  if(b.id==='sgBtn'||b.id==='sgBtn2')return $('sg').showModal();
  if(b.dataset.m!==undefined)st.m=+b.dataset.m;
  else if(b.dataset.s!==undefined)st.s=+b.dataset.s;
@@ -479,11 +544,39 @@ document.addEventListener('click',e=>{
  else return;
  render();
 });
-render();
+window.__render=render;render();renderCart();
 /* reseñas reales */
 if(REVIEWS.length){$('resenas').hidden=false;const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  $('revG').innerHTML=REVIEWS.map(r=>`<article><div class="st">${'★'.repeat(Math.max(1,Math.min(5,+r.e||5)))}</div><p>${esc(r.t)}</p><small>${esc(r.n)} · ${esc(r.f)}</small></article>`).join('')}
 };
+/* ===== CARRITO ===== */
+const sw=m=>`linear-gradient(135deg,${MODELS[m].crown} 50%,${MODELS[m].bill} 50%)`;
+function renderCart(){
+ const {n,t,save}=totals(cart),c=$('cnt');
+ c.textContent=n>99?'99+':n;c.classList.toggle('on',n>0);$('cartBtn').setAttribute('aria-label',`Abrir carrito, ${n} ${n===1?'producto':'productos'}`);
+ $('cN').textContent=`${n} ${n===1?'gorra':'gorras'}`;$('cT2').textContent='L '+t;
+ $('cSave').textContent=save>0?`✓ Precio por cantidad aplicado: ahorras L ${save}`:'';
+ $('cBar').hidden=!n;$('cBarT').innerHTML=n>=2?'<b>¡Precio especial activado!</b> Cada gorra a L '+BUNDLE:`Agrega <b>1 gorra más</b> y paga L ${BUNDLE} c/u`;$('cBarF').style.width=(n>=2?100:50)+'%';
+ $('cFoot').hidden=!n;
+ $('cList').innerHTML=n?cart.map((c,i)=>{const m=MODELS[c.m];return `<div class="ci">${thumbs[c.m]?`<img src="${thumbs[c.m]}" alt="Gorra ${m.n}">`:`<span class="sq" style="background:${sw(c.m)}"></span>`}<div>
+  <h4>${m.n}</h4><div class="pp">L ${n>=2?BUNDLE:PRICE} c/u · Snapback</div>
+  <div class="row"><label class="vh" for="sz${i}">Talla</label><select id="sz${i}" data-cs="${i}" aria-label="Talla de ${m.n}">${SIZES.map((x,j)=>`<option value="${j}"${j===c.s?' selected':''}>Talla ${x}</option>`).join('')}</select>
+  <div class="st2"><button type="button" data-ci="${i}" data-op="-1" aria-label="Quitar una">${c.q>1?'−':'🗑'}</button><output>${c.q}</output><button type="button" data-ci="${i}" data-op="1" aria-label="Agregar una">+</button></div>
+  <span class="lt">L ${(n>=2?BUNDLE:PRICE)*c.q}</span></div>
+  <button type="button" class="del" data-ci="${i}" data-op="del">Eliminar</button></div></div>`}).join(''):`<div class="emp"><svg viewBox="0 0 24 24" width="70" height="70" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><b>Tu carrito está vacío</b>Elige tu modelo favorito y agrégalo aquí.<br><button type="button" class="btn" data-go="1">Ver modelos</button></div>`;
+ const msg=`Hola, quiero hacer este pedido en Norte Caps:\n${cart.map(c=>`• ${c.q} × ${MODELS[c.m].n}, talla ${SIZES[c.s]}`).join('\n')}\nTotal: L ${t} (${n} ${n===1?'gorra':'gorras'}).\nMi nombre:\nMi dirección:`;
+ $('cWa').href=wa(msg);window.__render&&window.__render();
+ const a=$('stkA');if(n){a.textContent=`Ver carrito (${n}) · L ${t}`;a.href='#';a.onclick=e=>{e.preventDefault();openCart()}}else{a.textContent=`Comprar desde L ${PRICE}`;a.href='#pedido';a.onclick=null}
+}
+function openCart(){$('added').classList.remove('on');renderCart();$('cartD').showModal()}
+let at;function addItem(m,sz,q){
+ const f=cart.find(c=>c.m===m&&c.s===sz);f?f.q=Math.min(50,f.q+q):cart.push({m,s:sz,q});saveCart();renderCart();
+ const c=$('cnt');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+ $('aImg').src=thumbs[m]||'';$('aImg').alt='Gorra '+MODELS[m].n;$('aTxt').textContent=`${q} × ${MODELS[m].n} · Talla ${SIZES[sz]}`;
+ $('added').classList.add('on');clearTimeout(at);at=setTimeout(()=>$('added').classList.remove('on'),4000);
+}
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.cs===undefined)return;const i=+el.dataset.cs,c=cart[i];if(!c)return;const ns=+el.value,o=cart.findIndex((x,j)=>j!==i&&x.m===c.m&&x.s===ns);if(o>=0){cart[o].q=Math.min(50,cart[o].q+c.q);cart.splice(i,1)}else c.s=ns;saveCart();renderCart()});
+$('cartD').addEventListener('click',e=>{if(e.target.id==='cartD')$('cartD').close()});
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
 document.querySelectorAll('.waNum').forEach(e=>e.textContent=CONFIG.whatsappTexto);$('ig').textContent=CONFIG.instagram;
 $('fab').href=wa('Hola, tengo una pregunta sobre las gorras Norte Caps.');
@@ -494,7 +587,7 @@ $('sgX').onclick=()=>$('sg').close();$('sg').addEventListener('click',e=>{if(e.t
 /* nav, botón fijo y contador */
 addEventListener('scroll',()=>{$('nav').classList.toggle('solid',scrollY>40);
  const r=$('stage').getBoundingClientRect(),o=$('pedido').getBoundingClientRect();
- $('stk').classList.toggle('on',r.bottom<innerHeight*.5&&!(o.top<innerHeight&&o.bottom>0))},{passive:true});
+ $('stk').classList.toggle('on',r.bottom<innerHeight*.5&&(cart.length>0||!(o.top<innerHeight&&o.bottom>0)))},{passive:true});
 const FIN=new Date(CONFIG.ofertaFin);
 const p2=v=>String(v).padStart(2,'0');
 const tick=()=>{const s=Math.floor((FIN-new Date())/1000);if(!(s>0)){$('clock').hidden=true;$('fT').textContent='Pide la tuya hoy';return}
